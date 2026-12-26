@@ -1,0 +1,13 @@
+const ORD=["","первой","второй","третьей","четвёртой","пятой","шестой","седьмой"];
+const isoDay=d=>d.toISOString().slice(0,10);
+const TODAY=isoDay(new Date());
+const addDays=(n,from)=>{const d=from?new Date(from):new Date();d.setDate(d.getDate()+n);return isoDay(d)};
+const atDays=(n,h)=>{const d=new Date();d.setDate(d.getDate()+n);d.setHours(h??12,(n*7+30)%60,0,0);if(d>new Date())d.setTime(Date.now()-36e5);return d.toISOString()};
+const nowISO=()=>new Date().toISOString();
+const fmt=d=>new Date(d).toLocaleDateString("ru-RU",{day:"numeric",month:"short"}).replace(".","");
+const fmtDT=d=>fmt(d)+", "+new Date(d).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+const daysLeft=d=>Math.round((new Date(d)-new Date(TODAY))/864e5);
+const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?c:k===1?a:k>=2&&k<=4?b:c};
+const ago=d=>{const m=Math.round((Date.now()-new Date(d))/6e4);if(m<1)return"только что";if(m<60)return`${m} мин назад`;const h=Math.round(m/60);if(h<24)return`${h} ч назад`;const x=Math.round(h/24);return x===1?"вчера":`${x} ${plural(x,"день","дня","дней")} назад`};
+const rub=n=>Number(n||0).toLocaleString("ru-RU")+" ₽";
+const dayOf=iso=>isoDay(new Date(iso));
